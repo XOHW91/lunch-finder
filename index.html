@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>오늘 뭐 먹지</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Special+Elite&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+  rel="stylesheet"
+/>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ticket">
+
+    <header class="ticket__head">
+      <p class="eyebrow">LUNCH SLIP · 점심 발권소</p>
+      <h1>오늘 뭐 먹지</h1>
+      <p class="sub">위치 찍고, 종류 고르고, 뽑기만 누르면 끝</p>
+    </header>
+
+    <div class="perf" aria-hidden="true"></div>
+
+    <section class="panel">
+      <div class="field-row">
+        <button id="locateBtn" class="btn btn--ghost" type="button">
+          📍 내 위치 확인하기
+        </button>
+        <span id="locateStatus" class="hint">위치 미확인</span>
+      </div>
+
+      <div class="field-row chips" id="radiusChips">
+        <label class="chips-label">반경</label>
+        <button class="chip" data-radius="500">500m</button>
+        <button class="chip is-active" data-radius="1000">1km</button>
+        <button class="chip" data-radius="2000">2km</button>
+      </div>
+
+      <div class="field-row chips" id="categoryChips">
+        <button class="chip is-active" data-category="전체">전체</button>
+        <button class="chip" data-category="한식">한식</button>
+        <button class="chip" data-category="중식">중식</button>
+        <button class="chip" data-category="양식">양식</button>
+        <button class="chip" data-category="일식">일식</button>
+      </div>
+
+      <button id="searchBtn" class="btn btn--stamp" type="button">오늘의 점심 뽑기</button>
+    </section>
+
+    <div class="perf" aria-hidden="true"></div>
+
+    <section class="panel panel--controls" id="resultControls" hidden>
+      <div class="field-row chips" id="sortChips">
+        <button class="chip is-active" data-sort="distance">거리순</button>
+        <button class="chip" data-sort="accuracy">정확도순</button>
+      </div>
+      <div class="field-row chips" id="priceChips">
+        <button class="chip is-active" data-price="all">가격 전체</button>
+        <button class="chip" data-price="under">1만원 이하</button>
+        <button class="chip" data-price="over">1만원 이상</button>
+        <button class="chip" data-price="unknown">미확인만</button>
+      </div>
+    </section>
+
+    <div class="perf" aria-hidden="true"></div>
+
+    <section class="panel">
+      <p id="statusLine" class="status-line"></p>
+      <ul id="resultList" class="receipt-list"></ul>
+    </section>
+
+    <footer class="ticket__foot">
+      <p class="tear">✂ - - - - - - - - - - - - - - - - - - - - - - - - -</p>
+      <p class="foot-note">가격 태그는 직접 눌러서 저장 — 다음부턴 자동으로 뜸</p>
+    </footer>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
